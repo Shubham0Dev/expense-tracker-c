@@ -1,0 +1,15 @@
+# Compiled binaries
+*.exe
+*.out
+tracker
+expense-tracker
+
+# Debug symbols & object files
+*.dSYM/
+*.o
+
+# OS files
+.DS_Store
+
+# Local user data
+expenses.txt
