@@ -107,7 +107,7 @@ void waitForEnter(void)
 {
     char line[10];
 
-    printf("\n\nPress Enter to return to the manu...");
+    printf("\n\nPress Enter to return to the menu...");
     readLine(line, sizeof(line));
 }
 
