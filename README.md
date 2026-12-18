@@ -27,7 +27,15 @@ A fast, lightweight, zero-dependency **command-line Expense Tracker** built from
 3. Double-click **`ExpenseTracker.exe`** to launch.
 4. `expenses.txt` will be created automatically in the same folder on first run.
 
-> **macOS pre-built binary:** Coming soon. Until then, macOS users can compile in seconds using the instructions below.
+### macOS (Pre-built Universal Binary)
+1. Download **`ExpenseTracker-macOS.zip`** from the **[Latest Release (`v1.0.0`)](https://github.com/Shubham0Dev/expense-tracker-c/releases/latest)** and extract it.
+2. Double-click **`RunExpense Tracker.command`** to launch (this keeps `expenses.txt` inside the same folder).
+   * *If macOS warns that it cannot be opened:* right-click **`RunExpenseTracker.command`** → **Open** → **Open** again.
+   * *Or via Terminal inside the extracted folder:*
+     ```bash
+     xattr -d com.apple.quarantine ExpenseTracker RunExpenseTracker.command
+     ./ExpenseTracker
+     ```
 
 ---
 
