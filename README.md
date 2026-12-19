@@ -1,3 +1,4 @@
+
 # Expense Tracker CLI (C)
 
 ![Language](https://img.shields.io/badge/Language-C-00599C?style=for-the-badge&logo=c&logoColor=white)
@@ -13,8 +14,7 @@ A fast, lightweight, zero-dependency **command-line Expense Tracker** built from
 
 | Main Menu | Total category & Bar Charts |
 | :---: | :---: |
-<img width="379" height="299" alt="1" src="https://github.com/user-attachments/assets/3085d4e7-94d8-4b1a-9fbb-06169f2e78ab" /> | <img width="571" height="273" alt="2" src="https://github.com/user-attachments/assets/c73e1c01-875a-4ccf-9712-7322c8c76069" />
-
+<img width="379" height="299" alt="1" src="https://github.com/user-attachments/assets/3085d4e7-94d8-4b1a-9fbb-06169f2e78ab" /> | <img width="569" height="352" alt="ShowAll" src="https://github.com/user-attachments/assets/f1df4fd0-03b1-4644-a04b-576bc2d23c00" />
 
 
 ---
