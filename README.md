@@ -2,7 +2,7 @@
 # Expense Tracker CLI (C)
 
 ![Language](https://img.shields.io/badge/Language-C-00599C?style=for-the-badge&logo=c&logoColor=white)
-![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey?style=for-the-badge)
+![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20macOS-lightgrey?style=for-the-badge)
 ![Release](https://img.shields.io/github/v/release/Shubham0Dev/expense-tracker-c?style=for-the-badge&color=brightgreen)
 ![Downloads](https://img.shields.io/github/downloads/Shubham0Dev/expense-tracker-c/total?style=for-the-badge&color=blue)
 
