@@ -426,7 +426,7 @@ void viewExpenses(const struct expenseList *list)
 
     printf("-----------------------------------------------------------\n");
 
-    printf("%-4s " YELLOW "%41.2f" RESET "", "TOTAL", grand);
+    printf("%-4s " YELLOW "%45.2f" RESET "", "TOTAL", grand);
 
     printf(GREEN "\nTotal expenses : %d\n" RESET, list->count);
 }
@@ -493,7 +493,7 @@ int deleteExpense(struct expenseList *list)
 
     if (!readLine(answer, sizeof(answer)) || (answer[0] != 'y' && answer[0] != 'Y'))
     {
-        printf("Canceled.\n");
+        printWarn("Canceled.");
         return 0;
     }
 
@@ -551,15 +551,16 @@ void searchExpenses(const struct expenseList *list)
         }
     }
 
-    printf("-----------------------------------------------------------\n");
-
     if (found == 0)
     {
         printWarn("No expenses found for the category.");
     }
 
     else
+    {
+        printf("-----------------------------------------------------------\n");
         printf(GREEN "\n Found %d expenses, total amount: " YELLOW "%.2f" RESET "" RESET, found, total);
+    }
 }
 
 int equalIgnoreCase(const char a[], const char b[])
@@ -652,7 +653,7 @@ void showSorted(const struct expenseList *list)
 
     if (list->count == 0)
     {
-        printf("\nNo expense added yet.\n");
+        printf(YELLOW "\nNo expense added yet.\n" RESET);
         return;
     }
 
@@ -664,7 +665,7 @@ void showSorted(const struct expenseList *list)
 
     if (!readLine(line, sizeof(line)) || sscanf(line, "%d", &choice) != 1 || choice < 1 || choice > 3)
     {
-        printf("Invalid choice\n");
+        printWarn("Invalid choice.");
         return;
     }
 
@@ -672,7 +673,7 @@ void showSorted(const struct expenseList *list)
 
     if (copy == NULL)
     {
-        printErr("Out of memory");
+        printErr("Out of memory.");
         return;
     }
 
@@ -716,7 +717,7 @@ void showMonthly(const struct expenseList *list)
 {
     if (list->count == 0)
     {
-        printf("\nNo expenses added yet.\n");
+        printf(YELLOW "\nNo expenses added yet.\n" RESET);
         return;
     }
 
@@ -724,7 +725,7 @@ void showMonthly(const struct expenseList *list)
 
     if (months == NULL)
     {
-        printf("Out of memory.\n");
+        printErr("Out of memory.");
         return;
     }
 
@@ -787,7 +788,7 @@ void showMonthly(const struct expenseList *list)
         printf(RESET "\n");
     }
 
-    printf("\nHighest spending month: " YELLOW "%s" RESET "(" GREEN "%.2f" RESET ")\n", months[highestIndex].month, highest);
+    printf("\nHighest spending month: " YELLOW "%s" RESET " (" GREEN "%.2f" RESET ")\n", months[highestIndex].month, highest);
 
     free(months);
 }
@@ -796,7 +797,7 @@ void showtotal(const struct expenseList *list)
 {
     if (list->count == 0)
     {
-        printf("No expenses added yet.\n");
+        printf(YELLOW "No expenses added yet.\n" RESET);
         return;
     }
 
@@ -804,7 +805,7 @@ void showtotal(const struct expenseList *list)
 
     if (cats == NULL)
     {
-        printf("Out of memory.\n");
+        printErr("Out of memory.");
         return;
     }
 
@@ -902,7 +903,7 @@ void printBoxCenter(const char text[])
 void printMenu(int count)
 {
     char status[40];
-    snprintf(status, sizeof(status), "Saved expense: %d", count);
+    snprintf(status, sizeof(status), "Saved expenses: %d", count);
 
     printf("\n");
     printBoxEdge("╔", "╗");
@@ -954,7 +955,7 @@ int main()
 
     if (!loadExpenses(&list))
     {
-        printf("Out of memory, while loading.\n");
+        printErr("Out of memory, while loading.");
         freeList(&list);
         return 1;
     }
@@ -995,7 +996,7 @@ int main()
 
             else
             {
-                printf("\nOut of memory. Exiting.\n");
+                printf(RED "\nOut of memory. Exiting.\n" RESET);
                 choice = 0;
             }
         }
@@ -1021,7 +1022,7 @@ int main()
 
                 else
                 {
-                    printf("could not save the file.\n");
+                    printErr("could not save the file.");
                 }
             }
         }
@@ -1043,7 +1044,7 @@ int main()
 
         else if (choice != 0)
         {
-            printf("Invalid choice, Try again\n");
+            printWarn("Invalid choice, Try again\n");
         }
 
         if (choice != 0)
@@ -1052,7 +1053,7 @@ int main()
         }
     }
 
-    printf(GREEN "\nsaved %d expenses to %s\n" RESET, list.count, FILE_NAME);
+    printf(GREEN "\n%d expenses stored in %s\n" RESET, list.count, FILE_NAME);
     printf("Goodbye!\n");
     freeList(&list);
     return 0;
